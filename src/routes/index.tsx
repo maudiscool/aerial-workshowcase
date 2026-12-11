@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "../assets/hero.jpg.asset.json";
 import terraces from "../assets/terraces.jpg.asset.json";
 import forest from "../assets/misty-forest.jpg.asset.json";
 import mountains from "../assets/mountain-road.jpg.asset.json";
@@ -20,7 +19,7 @@ export const Route = createFileRoute("/")({
 });
 
 const work = [
-  { img: coast.url, title: "Turquoise Bay", detail: "Australia", alt: "Turquoise waves sweeping onto a white-sand beach at Turquoise Bay, Australia" },
+  { img: coast.url, title: "Lucky Bay", detail: "Lucky Bay, WA, Australia", alt: "Turquoise waves sweeping onto a white-sand beach at Lucky Bay, WA, Australia" },
   { img: terraces.url, title: "Green Terraces", detail: "Vietnam", alt: "Overhead view of green terraced fields beside pale green water in Vietnam" },
   { img: mountains.url, title: "Mountain Passage", detail: "Kyrgyzstan", alt: "A winding road crossing green ridges beneath layered multicoloured mountains in Kyrgyzstan" },
   { img: forest.url, title: "Into the Mist", detail: "Azores, Portugal", alt: "A straight corridor through dense evergreen forest disappearing into mist in the Azores, Portugal" },
@@ -45,7 +44,7 @@ function Index() {
       </header>
 
       <section className="relative h-screen min-h-[600px] overflow-hidden">
-        <img src={hero.url} alt="Fog rolling through a mountain valley at blue hour" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover animate-slow-zoom" />
+        <img src={coast.url} alt="Maud Preseun's aerial photograph of Lucky Bay, WA, Australia" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover animate-slow-zoom" />
         <div className="absolute inset-0 bg-(image:--gradient-veil)" />
         <div className="relative z-10 flex h-full flex-col justify-end px-6 pb-20 md:px-12">
           <p className="mb-4 text-xs tracking-[0.4em] uppercase text-primary">Aerial cinematography</p>
