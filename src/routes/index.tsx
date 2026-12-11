@@ -4,6 +4,7 @@ import coast from "../assets/coast.jpg.asset.json";
 import city from "../assets/city.jpg.asset.json";
 import forest from "../assets/forest.jpg.asset.json";
 import desert from "../assets/desert.jpg.asset.json";
+import { ProjectWriter } from "../components/ProjectWriter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -40,6 +41,7 @@ function Index() {
         <nav className="hidden gap-8 text-xs tracking-[0.25em] uppercase text-muted-foreground sm:flex">
           <a href="#work" className="hover:text-foreground">Work</a>
           <a href="#about" className="hover:text-foreground">About</a>
+          <a href="#studio" className="hover:text-foreground">Studio</a>
           <a href="#contact" className="hover:text-foreground">Contact</a>
         </nav>
       </header>
@@ -96,6 +98,8 @@ function Index() {
           ))}
         </ul>
       </section>
+
+      <ProjectWriter />
 
       <section id="contact" className="border-t border-border px-6 py-32 text-center md:px-12">
         <p className="mb-6 text-xs tracking-[0.4em] uppercase text-primary">Let's fly</p>
