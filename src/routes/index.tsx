@@ -1,10 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import hero from "../assets/hero.jpg.asset.json";
-import coast from "../assets/coast.jpg.asset.json";
-import city from "../assets/city.jpg.asset.json";
-import forest from "../assets/forest.jpg.asset.json";
-import desert from "../assets/desert.jpg.asset.json";
-import { ProjectWriter } from "../components/ProjectWriter";
+import terraces from "../assets/terraces.jpg.asset.json";
+import forest from "../assets/misty-forest.jpg.asset.json";
+import mountains from "../assets/mountain-road.jpg.asset.json";
+import coast from "../assets/turquoise-coast.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -21,10 +20,10 @@ export const Route = createFileRoute("/")({
 });
 
 const work = [
-  { img: coast.url, title: "Black Tide", place: "Reynisfjara, Iceland", year: "2026" },
-  { img: city.url, title: "Night Grid", place: "Tokyo, Japan", year: "2025" },
-  { img: forest.url, title: "Pine Line", place: "Black Forest, Germany", year: "2025" },
-  { img: desert.url, title: "Dune Hours", place: "Erg Chebbi, Morocco", year: "2024" },
+  { img: coast.url, title: "Turquoise Bay", detail: "Australia", alt: "Turquoise waves sweeping onto a white-sand beach at Turquoise Bay, Australia" },
+  { img: terraces.url, title: "Green Terraces", detail: "Vietnam", alt: "Overhead view of green terraced fields beside pale green water in Vietnam" },
+  { img: mountains.url, title: "Mountain Passage", detail: "Kyrgyzstan", alt: "A winding road crossing green ridges beneath layered multicoloured mountains in Kyrgyzstan" },
+  { img: forest.url, title: "Into the Mist", detail: "Azores, Portugal", alt: "A straight corridor through dense evergreen forest disappearing into mist in the Azores, Portugal" },
 ];
 
 const services = [
@@ -41,7 +40,6 @@ function Index() {
         <nav className="hidden gap-8 text-xs tracking-[0.25em] uppercase text-muted-foreground sm:flex">
           <a href="#work" className="hover:text-foreground">Work</a>
           <a href="#about" className="hover:text-foreground">About</a>
-          <a href="#studio" className="hover:text-foreground">Studio</a>
           <a href="#contact" className="hover:text-foreground">Contact</a>
         </nav>
       </header>
@@ -62,18 +60,16 @@ function Index() {
       <section id="work" className="px-6 py-28 md:px-12">
         <div className="mb-14 flex items-end justify-between border-b border-border pb-6">
           <h2 className="font-display text-4xl md:text-6xl">Selected work</h2>
-          <span className="text-xs tracking-[0.25em] uppercase text-muted-foreground">2024 — 2026</span>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {work.map((w, i) => (
             <figure key={w.title} className={`group relative overflow-hidden ${i % 2 ? "md:mt-24" : ""}`}>
-              <img src={w.img} alt={`${w.title}, ${w.place}`} loading="lazy" className="aspect-[4/5] w-full object-cover grayscale-[30%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
-              <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-(image:--gradient-veil) p-6">
+              <img src={w.img} alt={w.alt} loading="lazy" className="aspect-video w-full object-cover" />
+              <figcaption className="border-b border-border py-5">
                 <div>
                   <h3 className="font-display text-2xl">{w.title}</h3>
-                  <p className="text-xs tracking-[0.2em] uppercase text-muted-foreground">{w.place}</p>
+                  <p className="mt-1 text-xs tracking-[0.2em] uppercase text-muted-foreground">{w.detail}</p>
                 </div>
-                <span className="text-xs text-primary">{w.year}</span>
               </figcaption>
             </figure>
           ))}
@@ -98,8 +94,6 @@ function Index() {
           ))}
         </ul>
       </section>
-
-      <ProjectWriter />
 
       <section id="contact" className="border-t border-border px-6 py-32 text-center md:px-12">
         <p className="mb-6 text-xs tracking-[0.4em] uppercase text-primary">Let's fly</p>
