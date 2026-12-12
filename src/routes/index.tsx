@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import terraces from "../assets/terraces.jpg.asset.json";
-import forest from "../assets/misty-forest.jpg.asset.json";
-import mountains from "../assets/mountain-road.jpg.asset.json";
+import { Button } from "@/components/ui/button";
+import { work, nextPhotoIndex, type PortfolioProject } from "@/lib/portfolio-work";
 import coast from "../assets/turquoise-coast.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -20,25 +19,25 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Years confirmed by Maud; add more images per area to enable the arrows.
-const work = [
-  { imgs: [coast.url], title: "Lucky Bay", year: "2026", detail: "Lucky Bay, WA, Australia", alt: "Turquoise waves sweeping onto a white-sand beach at Lucky Bay, WA, Australia" },
-  { imgs: [terraces.url], title: "Green Terraces", year: "2025", detail: "Vietnam", alt: "Overhead view of green terraced fields beside pale green water in Vietnam" },
-  { imgs: [mountains.url], title: "Mountain Passage", year: "2026", detail: "Kyrgyzstan", alt: "A winding road crossing green ridges beneath layered multicoloured mountains in Kyrgyzstan" },
-  { imgs: [forest.url], title: "Into the Mist", year: "2022", detail: "Azores, Portugal", alt: "A straight corridor through dense evergreen forest disappearing into mist in the Azores, Portugal" },
-];
-
-function Gallery({ imgs, alt }: { imgs: string[]; alt: string }) {
+function Gallery({ project }: { project: PortfolioProject }) {
   const [i, setI] = useState(0);
-  const go = (d: number) => setI((c) => (c + d + imgs.length) % imgs.length);
+  const photo = project.photos[i];
+  if (!photo) return null;
+  const go = (d: number) => setI((c) => nextPhotoIndex(c, d, project.photos.length));
   const btn = "absolute top-1/2 -translate-y-1/2 grid size-11 place-items-center rounded-full bg-background/70 text-foreground backdrop-blur-sm transition hover:bg-primary hover:text-primary-foreground disabled:opacity-30";
   return (
-    <div className="relative">
-      <img src={imgs[i]} alt={alt} loading="lazy" className="aspect-video w-full object-cover" />
-      <button type="button" aria-label="Previous photo" onClick={() => go(-1)} disabled={imgs.length < 2} className={`${btn} left-3`}><ChevronLeft className="size-5" /></button>
-      <button type="button" aria-label="Next photo" onClick={() => go(1)} disabled={imgs.length < 2} className={`${btn} right-3`}><ChevronRight className="size-5" /></button>
-      {imgs.length > 1 && <span className="absolute bottom-3 right-3 rounded-full bg-background/70 px-3 py-1 text-xs">{i + 1} / {imgs.length}</span>}
-    </div>
+    <>
+      <div className="relative">
+        <img src={photo.src} alt={photo.alt} loading="lazy" className="aspect-video w-full object-cover" />
+        <Button type="button" variant="ghost" size="icon" aria-label={`Previous photo — ${project.area}`} title="Previous photo" onClick={() => go(-1)} disabled={project.photos.length < 2} className={`${btn} left-3`}><ChevronLeft className="size-5" /></Button>
+        <Button type="button" variant="ghost" size="icon" aria-label={`Next photo — ${project.area}`} title="Next photo" onClick={() => go(1)} disabled={project.photos.length < 2} className={`${btn} right-3`}><ChevronRight className="size-5" /></Button>
+        <span className="absolute bottom-3 right-3 rounded-full bg-background/70 px-3 py-1 text-xs">{i + 1} / {project.photos.length}</span>
+      </div>
+      <figcaption aria-live="polite" className="border-b border-border py-5">
+        <h3 className="font-display text-2xl">{photo.title} <span className="text-primary">· {photo.year}</span></h3>
+        <p className="mt-1 text-xs tracking-[0.2em] uppercase text-muted-foreground">{photo.location}</p>
+      </figcaption>
+    </>
   );
 }
 
@@ -108,14 +107,8 @@ function Index() {
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {work.map((w, i) => (
-            <figure key={w.title} className={`group relative overflow-hidden ${i % 2 ? "md:mt-24" : ""}`}>
-              <Gallery imgs={w.imgs} alt={w.alt} />
-              <figcaption className="border-b border-border py-5">
-                <div>
-                  <h3 className="font-display text-2xl">{w.title} <span className="text-primary">· {w.year}</span></h3>
-                  <p className="mt-1 text-xs tracking-[0.2em] uppercase text-muted-foreground">{w.detail}</p>
-                </div>
-              </figcaption>
+            <figure key={w.area} className={`group relative overflow-hidden ${i % 2 ? "md:mt-24" : ""}`}>
+              <Gallery project={w} />
             </figure>
           ))}
         </div>

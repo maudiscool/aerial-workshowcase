@@ -31,3 +31,6 @@ use the editor.
 
 ## AI project writer
 - Visitor descriptions stream from the server route `src/routes/api/describe.ts` via `@lovable.dev/ai-gateway` `streamResponse`; why: server functions cannot return streams.
+
+## Portfolio galleries
+- Keep gallery data in `src/lib/portfolio-work.ts` with captions, locations and years per photograph; why: one regional gallery can contain photos taken in different years and places.
