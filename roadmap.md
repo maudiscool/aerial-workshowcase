@@ -4,3 +4,4 @@
 - [x] Verify the final gallery on desktop and phone.
 - [x] Remove Project studio and its navigation link.
 - [x] Replace the top picture with Maud's coastal photo and correct Lucky Bay's name and location.
+- [x] Set confirmed project years: Lucky Bay 2026, Vietnam 2025, Kyrgyzstan 2026, Azores 2022.

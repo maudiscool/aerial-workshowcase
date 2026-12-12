@@ -20,12 +20,12 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-// Years are provisional until Maud confirms them; add more images per area to enable the arrows.
+// Years confirmed by Maud; add more images per area to enable the arrows.
 const work = [
   { imgs: [coast.url], title: "Lucky Bay", year: "2026", detail: "Lucky Bay, WA, Australia", alt: "Turquoise waves sweeping onto a white-sand beach at Lucky Bay, WA, Australia" },
-  { imgs: [terraces.url], title: "Green Terraces", year: "2026", detail: "Vietnam", alt: "Overhead view of green terraced fields beside pale green water in Vietnam" },
+  { imgs: [terraces.url], title: "Green Terraces", year: "2025", detail: "Vietnam", alt: "Overhead view of green terraced fields beside pale green water in Vietnam" },
   { imgs: [mountains.url], title: "Mountain Passage", year: "2026", detail: "Kyrgyzstan", alt: "A winding road crossing green ridges beneath layered multicoloured mountains in Kyrgyzstan" },
-  { imgs: [forest.url], title: "Into the Mist", year: "2023", detail: "Azores, Portugal", alt: "A straight corridor through dense evergreen forest disappearing into mist in the Azores, Portugal" },
+  { imgs: [forest.url], title: "Into the Mist", year: "2022", detail: "Azores, Portugal", alt: "A straight corridor through dense evergreen forest disappearing into mist in the Azores, Portugal" },
 ];
 
 function Gallery({ imgs, alt }: { imgs: string[]; alt: string }) {
