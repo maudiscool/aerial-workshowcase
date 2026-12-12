@@ -34,3 +34,4 @@ use the editor.
 
 ## Portfolio galleries
 - Keep gallery data in `src/lib/portfolio-work.ts` with captions, locations and years per photograph; why: one regional gallery can contain photos taken in different years and places.
+- Render galleries and their enlarged views through `PortfolioGallery` with one shared photo position and Radix Dialog; why: captions stay synchronized while focus, Escape and scroll locking remain accessible.

@@ -7,3 +7,6 @@
 - [x] Set confirmed project years: Lucky Bay 2026, Vietnam 2025, Kyrgyzstan 2026, Azores 2022.
 - [x] Add the extra photos to their regional galleries with photo-specific details, including Australian outback 2024.
 - [x] Verify all gallery arrows and photo details on desktop and phone.
+- [x] Make work photos open in a full-screen viewer with synchronized arrows and directional transitions.
+- [x] Verify enlargement, closing and photo transitions on desktop and phone.
+- [ ] Add Cook Islands 2024 photos — waiting for Maud's uploads.

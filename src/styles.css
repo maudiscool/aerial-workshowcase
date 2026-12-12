@@ -163,3 +163,17 @@
 @media (prefers-reduced-motion: reduce) { .animate-slow-zoom { animation: none; } }
 html { scroll-behavior: smooth; }
 body { font-family: var(--font-sans); }
+
+@keyframes photo-enter-next {
+  from { opacity: 0; transform: translateX(5%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes photo-enter-previous {
+  from { opacity: 0; transform: translateX(-5%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.photo-enter-next { animation: photo-enter-next 450ms ease-out both; }
+.photo-enter-previous { animation: photo-enter-previous 450ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-enter-next, .photo-enter-previous { animation: none; }
+}
