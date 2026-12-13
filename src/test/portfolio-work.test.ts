@@ -20,6 +20,10 @@ describe("Confirmed drone photo details", () => {
     const photos = work.find((project) => project.area === "Kyrgyzstan")?.photos;
     expect(photos?.map((photo) => [photo.location, photo.year])).toEqual(Array.from({ length: 5 }, () => ["Kyrgyzstan", "2026"]));
   });
+  it("groups the three Cook Islands photos in 2024", () => {
+    const photos = work.find((project) => project.area === "Cook Islands")?.photos;
+    expect(photos?.map((photo) => [photo.location, photo.year])).toEqual(Array.from({ length: 3 }, () => ["Cook Islands", "2024"]));
+  });
   it("cycles forwards and backwards within a gallery", () => {
     expect(nextPhotoIndex(0, 1, 5)).toBe(1);
     expect(nextPhotoIndex(4, 1, 5)).toBe(0);

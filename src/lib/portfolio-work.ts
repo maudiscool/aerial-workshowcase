@@ -10,6 +10,9 @@ import canyon from "../assets/kyrgyzstan-canyon.jpg.asset.json";
 import yurts from "../assets/kyrgyzstan-yurts.jpg.asset.json";
 import peaks from "../assets/kyrgyzstan-peaks.jpg.asset.json";
 import river from "../assets/kyrgyzstan-river.jpg.asset.json";
+import reef from "../assets/cook-reef.jpg.asset.json";
+import shore from "../assets/cook-shore.jpg.asset.json";
+import sandbar from "../assets/cook-sandbar.jpg.asset.json";
 
 export type PortfolioPhoto = { src: string; alt: string; title: string; year: string; location: string };
 export type PortfolioProject = { area: string; photos: PortfolioPhoto[] };
@@ -34,6 +37,11 @@ export const work: PortfolioProject[] = [
     { src: forest.url, title: "Into the Mist", year: "2022", location: "Azores, Portugal", alt: "A straight corridor through dense evergreen forest disappearing into mist in the Azores, Portugal" },
     { src: tea.url, title: "Tea Plantation", year: "2022", location: "Azores, Portugal", alt: "Curving rows of a green tea plantation in the Azores, Portugal" },
     { src: waves.url, title: "Atlantic Waves", year: "2022", location: "Azores, Portugal", alt: "Foaming Atlantic waves breaking along the coast of the Azores, Portugal" },
+  ] },
+  { area: "Cook Islands", photos: [
+    { src: reef.url, title: "Barrier Reef", year: "2024", location: "Cook Islands", alt: "Swells breaking over an outer barrier reef in front of a green mountainous island in the Cook Islands" },
+    { src: shore.url, title: "Palm Shore", year: "2024", location: "Cook Islands", alt: "A lone walker on a white-sand beach between palm groves and a turquoise lagoon in the Cook Islands" },
+    { src: sandbar.url, title: "The Sandbar", year: "2024", location: "Cook Islands", alt: "A rippled white sandbar meeting cyan lagoon water with a small distant islet on the horizon in the Cook Islands" },
   ] },
 ];
 
