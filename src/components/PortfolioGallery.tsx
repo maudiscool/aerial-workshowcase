@@ -19,10 +19,18 @@ export function PortfolioGallery({ project }: { project: PortfolioProject }) {
     revision: current.revision + 1,
   }));
   const animation = position.revision ? (position.direction > 0 ? "photo-enter-next" : "photo-enter-previous") : "";
-  const arrowStyle = "absolute top-1/2 z-10 size-11 -translate-y-1/2 rounded-full bg-background/80 text-foreground backdrop-blur-sm hover:bg-primary hover:text-primary-foreground";
+  const arrowClass = "group/arrow absolute top-1/2 z-10 grid size-14 -translate-y-1/2 place-items-center rounded-full text-foreground/85 transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-20";
+  const arrowIcon = "arrow-chevron size-10 transition-transform duration-200";
+  const scrim = "pointer-events-none absolute inset-y-0 z-0 w-16 md:w-24";
   const arrows = (enlarged: boolean) => (<>
-    <Button type="button" variant="ghost" size="icon" aria-label={`Previous photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Previous photo" onClick={() => go(-1)} disabled={project.photos.length < 2} className={`${arrowStyle} left-3 md:left-5`}><ChevronLeft /></Button>
-    <Button type="button" variant="ghost" size="icon" aria-label={`Next photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Next photo" onClick={() => go(1)} disabled={project.photos.length < 2} className={`${arrowStyle} right-3 md:right-5`}><ChevronRight /></Button>
+    <span aria-hidden="true" className={`${scrim} left-0 bg-linear-to-r from-background/50 to-transparent`} />
+    <span aria-hidden="true" className={`${scrim} right-0 bg-linear-to-l from-background/50 to-transparent`} />
+    <button type="button" aria-label={`Previous photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Previous photo" onClick={() => go(-1)} disabled={project.photos.length < 2} className={`${arrowClass} left-1 md:left-3`}>
+      <ChevronLeft strokeWidth={1.1} className={`${arrowIcon} group-hover/arrow:-translate-x-1`} />
+    </button>
+    <button type="button" aria-label={`Next photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Next photo" onClick={() => go(1)} disabled={project.photos.length < 2} className={`${arrowClass} right-1 md:right-3`}>
+      <ChevronRight strokeWidth={1.1} className={`${arrowIcon} group-hover/arrow:translate-x-1`} />
+    </button>
     <span className="absolute bottom-3 right-3 z-10 rounded-full bg-background/80 px-3 py-1 text-xs text-foreground">{position.index + 1} / {project.photos.length}</span>
   </>);
 

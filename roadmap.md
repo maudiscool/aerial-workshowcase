@@ -9,4 +9,5 @@
 - [x] Verify all gallery arrows and photo details on desktop and phone.
 - [x] Make work photos open in a full-screen viewer with synchronized arrows and directional transitions.
 - [x] Verify enlargement, closing and photo transitions on desktop and phone.
+- [x] Restyle the gallery arrows as bare thin chevrons, legible on bright photos.
 - [ ] Add the uploaded Cook Islands 2024 photos and verify their gallery and enlarged view.
