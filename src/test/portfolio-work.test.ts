@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { work, nextPhotoIndex } from "@/lib/portfolio-work";
+import { work, nextPhotoIndex, storyFrames } from "@/lib/portfolio-work";
 
 describe("Confirmed drone photo details", () => {
   it("keeps Lucky Bay in 2026 and the red Australian outback photo in 2024", () => {
@@ -23,6 +23,11 @@ describe("Confirmed drone photo details", () => {
   it("groups the three Cook Islands photos in 2024", () => {
     const photos = work.find((project) => project.area === "Cook Islands")?.photos;
     expect(photos?.map((photo) => [photo.location, photo.year])).toEqual(Array.from({ length: 3 }, () => ["Cook Islands", "2024"]));
+  });
+  it("includes every real gallery photo once in the visual story, preserving its area", () => {
+    expect(storyFrames).toHaveLength(work.flatMap((project) => project.photos).length);
+    expect(new Set(storyFrames.map((frame) => frame.src)).size).toBe(storyFrames.length);
+    expect(storyFrames.every((frame) => work.find((project) => project.area === frame.area)?.photos.some((photo) => photo.src === frame.src))).toBe(true);
   });
   it("cycles forwards and backwards within a gallery", () => {
     expect(nextPhotoIndex(0, 1, 5)).toBe(1);

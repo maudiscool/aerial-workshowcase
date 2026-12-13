@@ -1,6 +1,6 @@
 import { useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogPortal, DialogOverlay, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { nextPhotoIndex, type PortfolioProject } from "@/lib/portfolio-work";
@@ -19,20 +19,19 @@ export function PortfolioGallery({ project }: { project: PortfolioProject }) {
     revision: current.revision + 1,
   }));
   const animation = position.revision ? (position.direction > 0 ? "photo-enter-next" : "photo-enter-previous") : "";
-  const arrowClass = "group/arrow absolute top-1/2 z-10 grid size-14 -translate-y-1/2 place-items-center rounded-full text-foreground/85 transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-20";
-  const arrowIcon = "arrow-chevron size-10 transition-transform duration-200";
-  const scrim = "pointer-events-none absolute inset-y-0 z-0 w-16 md:w-24";
-  const arrows = (enlarged: boolean) => (<>
-    <span aria-hidden="true" className={`${scrim} left-0 bg-linear-to-r from-background/50 to-transparent`} />
-    <span aria-hidden="true" className={`${scrim} right-0 bg-linear-to-l from-background/50 to-transparent`} />
-    <button type="button" aria-label={`Previous photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Previous photo" onClick={() => go(-1)} disabled={project.photos.length < 2} className={`${arrowClass} left-1 md:left-3`}>
-      <ChevronLeft strokeWidth={1.1} className={`${arrowIcon} group-hover/arrow:-translate-x-1`} />
-    </button>
-    <button type="button" aria-label={`Next photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Next photo" onClick={() => go(1)} disabled={project.photos.length < 2} className={`${arrowClass} right-1 md:right-3`}>
-      <ChevronRight strokeWidth={1.1} className={`${arrowIcon} group-hover/arrow:translate-x-1`} />
-    </button>
-    <span className="absolute bottom-3 right-3 z-10 rounded-full bg-background/80 px-3 py-1 text-xs text-foreground">{position.index + 1} / {project.photos.length}</span>
-  </>);
+  const arrowClass = "group/arrow grid size-9 place-items-center rounded-full text-foreground transition-colors duration-200 hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-20";
+  const arrowIcon = "size-4 transition-transform duration-200";
+  const arrows = (enlarged: boolean) => (
+    <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center rounded-full border border-foreground/15 bg-background/75 p-1 shadow-lg backdrop-blur-md">
+      <button type="button" aria-label={`Previous photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Previous photo" onClick={() => go(-1)} disabled={project.photos.length < 2} className={arrowClass}>
+        <ArrowLeft strokeWidth={1.5} className={`${arrowIcon} group-hover/arrow:-translate-x-0.5`} />
+      </button>
+      <span className="min-w-14 text-center text-[10px] tabular-nums tracking-[0.12em] text-foreground">{position.index + 1} / {project.photos.length}</span>
+      <button type="button" aria-label={`Next photo — ${project.area}${enlarged ? " enlarged" : ""}`} title="Next photo" onClick={() => go(1)} disabled={project.photos.length < 2} className={arrowClass}>
+        <ArrowRight strokeWidth={1.5} className={`${arrowIcon} group-hover/arrow:translate-x-0.5`} />
+      </button>
+    </div>
+  );
 
   return (<Dialog open={open} onOpenChange={setOpen}>
     <div className="relative overflow-hidden bg-background">

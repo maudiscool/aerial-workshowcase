@@ -11,3 +11,7 @@
 - [x] Verify enlargement, closing and photo transitions on desktop and phone.
 - [x] Restyle the gallery arrows as bare thin chevrons, legible on bright photos.
 - [x] Add the uploaded Cook Islands 2024 photos and verify their gallery and enlarged view.
+- [x] Replace gallery chevrons with modern line-arrow controls.
+- [x] Add an interactive, playable visual-stories page using Maud's real photographs.
+- [ ] Add Maud's uploaded drone videos to the story experience when available. Blocker: waiting for video uploads.
+- [x] Verify the new controls and story page on desktop and phone.

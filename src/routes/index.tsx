@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 import { work } from "@/lib/portfolio-work";
@@ -12,7 +12,9 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Maud Preseun — Aerial Cinematography" },
       { property: "og:description", content: "Cinematic drone photography and film by Maud Preseun." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: coast.url },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: coast.url },
     ],
   }),
   component: Index,
@@ -39,6 +41,7 @@ function Index() {
         <nav className="hidden gap-8 text-xs font-medium tracking-[0.25em] uppercase text-foreground drop-shadow sm:flex">
           <a href="#about" className="hover:text-primary">About</a>
           <a href="#work" className="hover:text-primary">Work</a>
+          <Link to="/stories" className="hover:text-primary">Stories</Link>
           <a href="#contact" className="hover:text-primary">Contact</a>
         </nav>
       </header>
@@ -79,8 +82,11 @@ function Index() {
       </section>
 
       <section id="work" className="border-t border-border px-6 py-28 md:px-12">
-        <div className="mb-14 flex items-end justify-between border-b border-border pb-6">
+        <div className="mb-14 flex flex-wrap items-end justify-between gap-5 border-b border-border pb-6">
           <h2 className="font-display text-4xl md:text-6xl">My recent work</h2>
+          <Link to="/stories" className="group inline-flex items-center gap-3 rounded-full border border-border px-5 py-3 text-[10px] tracking-[0.22em] uppercase transition hover:border-primary hover:text-primary">
+            Play visual stories <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
+          </Link>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {work.map((w, i) => (

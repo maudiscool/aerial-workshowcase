@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StoriesRouteImport } from './routes/stories'
 import { Route as ApiDescribeRouteImport } from './routes/api/describe'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiDescribeRoute = ApiDescribeRouteImport.update({
@@ -25,27 +31,31 @@ const ApiDescribeRoute = ApiDescribeRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/stories': typeof StoriesRoute
   '/api/describe': typeof ApiDescribeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/stories': typeof StoriesRoute
   '/api/describe': typeof ApiDescribeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/stories': typeof StoriesRoute
   '/api/describe': typeof ApiDescribeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/describe'
+  fullPaths: '/' | '/stories' | '/api/describe'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/describe'
-  id: '__root__' | '/' | '/api/describe'
+  to: '/' | '/stories' | '/api/describe'
+  id: '__root__' | '/' | '/stories' | '/api/describe'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  StoriesRoute: typeof StoriesRoute
   ApiDescribeRoute: typeof ApiDescribeRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/describe': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  StoriesRoute: StoriesRoute,
   ApiDescribeRoute: ApiDescribeRoute,
 }
 export const routeTree = rootRouteImport

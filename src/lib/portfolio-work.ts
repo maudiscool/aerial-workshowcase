@@ -45,6 +45,12 @@ export const work: PortfolioProject[] = [
   ] },
 ];
 
+export type StoryFrame = PortfolioPhoto & { area: string };
+
+export const storyFrames: StoryFrame[] = work.flatMap((project) =>
+  project.photos.map((photo) => ({ ...photo, area: project.area })),
+);
+
 export function nextPhotoIndex(current: number, direction: number, count: number) {
   return count > 0 ? ((current + direction) % count + count) % count : 0;
 }
